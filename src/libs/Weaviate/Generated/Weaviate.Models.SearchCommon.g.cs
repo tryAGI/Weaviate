@@ -100,6 +100,18 @@ namespace Weaviate
         public global::Weaviate.SearchRerank? Rerank { get; set; }
 
         /// <summary>
+        /// Per-request tuning of the vector index search.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("vectorIndexParams")]
+        public global::Weaviate.SearchVectorIndexParams? VectorIndexParams { get; set; }
+
+        /// <summary>
+        /// Per-target overrides of vectorIndexParams keyed by target vector name, e.g. {"title": {"ef": 256}}. Unset fields fall back to vectorIndexParams, then to the collection config.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("targetVectorIndexParams")]
+        public global::System.Collections.Generic.Dictionary<string, global::Weaviate.SearchVectorIndexParams>? TargetVectorIndexParams { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -153,6 +165,12 @@ namespace Weaviate
         /// <param name="rerank">
         /// Reserved for reranking. Returns 422 (not yet supported).
         /// </param>
+        /// <param name="vectorIndexParams">
+        /// Per-request tuning of the vector index search.
+        /// </param>
+        /// <param name="targetVectorIndexParams">
+        /// Per-target overrides of vectorIndexParams keyed by target vector name, e.g. {"title": {"ef": 256}}. Unset fields fall back to vectorIndexParams, then to the collection config.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -171,7 +189,9 @@ namespace Weaviate
             string? groupBy,
             long? numberOfGroups,
             long? objectsPerGroup,
-            global::Weaviate.SearchRerank? rerank)
+            global::Weaviate.SearchRerank? rerank,
+            global::Weaviate.SearchVectorIndexParams? vectorIndexParams,
+            global::System.Collections.Generic.Dictionary<string, global::Weaviate.SearchVectorIndexParams>? targetVectorIndexParams)
         {
             this.Where = where;
             this.Limit = limit;
@@ -188,6 +208,8 @@ namespace Weaviate
             this.NumberOfGroups = numberOfGroups;
             this.ObjectsPerGroup = objectsPerGroup;
             this.Rerank = rerank;
+            this.VectorIndexParams = vectorIndexParams;
+            this.TargetVectorIndexParams = targetVectorIndexParams;
         }
 
         /// <summary>
