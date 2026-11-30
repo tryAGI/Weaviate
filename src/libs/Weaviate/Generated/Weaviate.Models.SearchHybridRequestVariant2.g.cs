@@ -41,10 +41,22 @@ namespace Weaviate
         public global::System.Collections.Generic.IList<string>? QueryProperties { get; set; }
 
         /// <summary>
-        /// The named vector to search. Required when the collection has more than one named vector.
+        /// The named vector to search. Required when the collection has more than one named vector, unless `targetVectors` is set.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("targetVector")]
         public string? TargetVector { get; set; }
+
+        /// <summary>
+        /// The named vectors to search, for a multi-target search. Mutually exclusive with `targetVector`. The per-target results are merged as `targetCombination` specifies.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("targetVectors")]
+        public global::System.Collections.Generic.IList<string>? TargetVectors { get; set; }
+
+        /// <summary>
+        /// How the per-target results of a multi-target vector search are combined into one ranking.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("targetCombination")]
+        public global::Weaviate.SearchTargetCombination? TargetCombination { get; set; }
 
         /// <summary>
         /// The query vector for the vector part of the search, used instead of vectorizing `query`. A non-empty array of numbers that fit a 32-bit float, e.g. `[0.12, -0.3, 0.98]`. It must have the dimensionality of the vector space it is searched against, that is of the collection's (target) vector. Requires `alpha` &gt; 0.
@@ -77,7 +89,13 @@ namespace Weaviate
         /// The properties the keyword part of the search scores against, each optionally weighted with a `^boost` suffix (e.g. `title^2`). Omitted or empty searches every searchable text property. A property without a searchable index is rejected with 422.
         /// </param>
         /// <param name="targetVector">
-        /// The named vector to search. Required when the collection has more than one named vector.
+        /// The named vector to search. Required when the collection has more than one named vector, unless `targetVectors` is set.
+        /// </param>
+        /// <param name="targetVectors">
+        /// The named vectors to search, for a multi-target search. Mutually exclusive with `targetVector`. The per-target results are merged as `targetCombination` specifies.
+        /// </param>
+        /// <param name="targetCombination">
+        /// How the per-target results of a multi-target vector search are combined into one ranking.
         /// </param>
         /// <param name="vector">
         /// The query vector for the vector part of the search, used instead of vectorizing `query`. A non-empty array of numbers that fit a 32-bit float, e.g. `[0.12, -0.3, 0.98]`. It must have the dimensionality of the vector space it is searched against, that is of the collection's (target) vector. Requires `alpha` &gt; 0.
@@ -92,6 +110,8 @@ namespace Weaviate
             double? maxVectorDistance,
             global::System.Collections.Generic.IList<string>? queryProperties,
             string? targetVector,
+            global::System.Collections.Generic.IList<string>? targetVectors,
+            global::Weaviate.SearchTargetCombination? targetCombination,
             object? vector)
         {
             this.Query = query ?? throw new global::System.ArgumentNullException(nameof(query));
@@ -100,6 +120,8 @@ namespace Weaviate
             this.MaxVectorDistance = maxVectorDistance;
             this.QueryProperties = queryProperties;
             this.TargetVector = targetVector;
+            this.TargetVectors = targetVectors;
+            this.TargetCombination = targetCombination;
             this.Vector = vector;
         }
 

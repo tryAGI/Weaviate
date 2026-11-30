@@ -211,6 +211,14 @@ namespace Weaviate
 
             typeof(global::Weaviate.JsonConverters.SearchCommonConsistencyLevelNullableJsonConverter),
 
+            typeof(global::Weaviate.JsonConverters.SearchVectorIndexParamsFilterStrategyJsonConverter),
+
+            typeof(global::Weaviate.JsonConverters.SearchVectorIndexParamsFilterStrategyNullableJsonConverter),
+
+            typeof(global::Weaviate.JsonConverters.SearchTargetCombinationMethodJsonConverter),
+
+            typeof(global::Weaviate.JsonConverters.SearchTargetCombinationMethodNullableJsonConverter),
+
             typeof(global::Weaviate.JsonConverters.SearchReferenceSelectorReturnMetadataItemJsonConverter),
 
             typeof(global::Weaviate.JsonConverters.SearchReferenceSelectorReturnMetadataItemNullableJsonConverter),
@@ -542,6 +550,12 @@ namespace Weaviate
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchCommonReturnMetadataItem), TypeInfoPropertyName = "SearchCommonReturnMetadataItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchCommonConsistencyLevel), TypeInfoPropertyName = "SearchCommonConsistencyLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchRerank))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchVectorIndexParams))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Weaviate.SearchVectorIndexParams>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy), TypeInfoPropertyName = "SearchVectorIndexParamsFilterStrategy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchTargetCombination))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchTargetCombinationMethod), TypeInfoPropertyName = "SearchTargetCombinationMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, double>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Weaviate.SearchReferenceSelectorReturnMetadataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchReferenceSelectorReturnMetadataItem), TypeInfoPropertyName = "SearchReferenceSelectorReturnMetadataItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchHybridRequest), TypeInfoPropertyName = "SearchHybridRequest2")]

@@ -43,6 +43,12 @@ namespace Weaviate
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchCommonReturnMetadataItem), TypeInfoPropertyName = "SearchCommonReturnMetadataItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchCommonConsistencyLevel), TypeInfoPropertyName = "SearchCommonConsistencyLevel2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchRerank))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchVectorIndexParams))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, global::Weaviate.SearchVectorIndexParams>))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy), TypeInfoPropertyName = "SearchVectorIndexParamsFilterStrategy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchTargetCombination))]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchTargetCombinationMethod), TypeInfoPropertyName = "SearchTargetCombinationMethod2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.Dictionary<string, double>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::System.Collections.Generic.IList<global::Weaviate.SearchReferenceSelectorReturnMetadataItem>))]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchReferenceSelectorReturnMetadataItem), TypeInfoPropertyName = "SearchReferenceSelectorReturnMetadataItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchHybridRequest), TypeInfoPropertyName = "SearchHybridRequest2")]
@@ -71,6 +77,8 @@ namespace Weaviate
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchBm25Request?), TypeInfoPropertyName = "NullableSearchBm25Request2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchCommonReturnMetadataItem?), TypeInfoPropertyName = "NullableSearchCommonReturnMetadataItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchCommonConsistencyLevel?), TypeInfoPropertyName = "NullableSearchCommonConsistencyLevel2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy?), TypeInfoPropertyName = "NullableSearchVectorIndexParamsFilterStrategy2")]
+    [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchTargetCombinationMethod?), TypeInfoPropertyName = "NullableSearchTargetCombinationMethod2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchReferenceSelectorReturnMetadataItem?), TypeInfoPropertyName = "NullableSearchReferenceSelectorReturnMetadataItem2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchHybridRequest?), TypeInfoPropertyName = "NullableSearchHybridRequest2")]
     [global::System.Text.Json.Serialization.JsonSerializable(typeof(global::Weaviate.SearchHybridRequestVariant2FusionType?), TypeInfoPropertyName = "NullableSearchHybridRequestVariant2FusionType2")]
@@ -175,6 +183,14 @@ namespace Weaviate
 
                     || typeToConvert == typeof(global::Weaviate.SearchCommonConsistencyLevel?)
 
+                    || typeToConvert == typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy)
+
+                    || typeToConvert == typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy?)
+
+                    || typeToConvert == typeof(global::Weaviate.SearchTargetCombinationMethod)
+
+                    || typeToConvert == typeof(global::Weaviate.SearchTargetCombinationMethod?)
+
                     || typeToConvert == typeof(global::Weaviate.SearchReferenceSelectorReturnMetadataItem)
 
                     || typeToConvert == typeof(global::Weaviate.SearchReferenceSelectorReturnMetadataItem?)
@@ -216,6 +232,26 @@ namespace Weaviate
                 if (typeToConvert == typeof(global::Weaviate.SearchCommonConsistencyLevel?))
                 {
                     return new global::Weaviate.JsonConverters.SearchCommonConsistencyLevelNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy))
+                {
+                    return new global::Weaviate.JsonConverters.SearchVectorIndexParamsFilterStrategyJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Weaviate.SearchVectorIndexParamsFilterStrategy?))
+                {
+                    return new global::Weaviate.JsonConverters.SearchVectorIndexParamsFilterStrategyNullableJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Weaviate.SearchTargetCombinationMethod))
+                {
+                    return new global::Weaviate.JsonConverters.SearchTargetCombinationMethodJsonConverter();
+                }
+
+                if (typeToConvert == typeof(global::Weaviate.SearchTargetCombinationMethod?))
+                {
+                    return new global::Weaviate.JsonConverters.SearchTargetCombinationMethodNullableJsonConverter();
                 }
 
                 if (typeToConvert == typeof(global::Weaviate.SearchReferenceSelectorReturnMetadataItem))

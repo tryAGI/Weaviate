@@ -28,10 +28,22 @@ namespace Weaviate
         public double? Distance { get; set; }
 
         /// <summary>
-        /// The named vector to search (the source object's vector for this name anchors the search). Required when the collection has more than one named vector.
+        /// The named vector to search (the source object's vector for this name anchors the search). Required when the collection has more than one named vector, unless `targetVectors` is set.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("targetVector")]
         public string? TargetVector { get; set; }
+
+        /// <summary>
+        /// The named vectors to search, for a multi-target search. Mutually exclusive with `targetVector`. The per-target results are merged as `targetCombination` specifies.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("targetVectors")]
+        public global::System.Collections.Generic.IList<string>? TargetVectors { get; set; }
+
+        /// <summary>
+        /// How the per-target results of a multi-target vector search are combined into one ranking.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("targetCombination")]
+        public global::Weaviate.SearchTargetCombination? TargetCombination { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -52,7 +64,13 @@ namespace Weaviate
         /// Maximum vector distance of a match. Mutually exclusive with `certainty`.
         /// </param>
         /// <param name="targetVector">
-        /// The named vector to search (the source object's vector for this name anchors the search). Required when the collection has more than one named vector.
+        /// The named vector to search (the source object's vector for this name anchors the search). Required when the collection has more than one named vector, unless `targetVectors` is set.
+        /// </param>
+        /// <param name="targetVectors">
+        /// The named vectors to search, for a multi-target search. Mutually exclusive with `targetVector`. The per-target results are merged as `targetCombination` specifies.
+        /// </param>
+        /// <param name="targetCombination">
+        /// How the per-target results of a multi-target vector search are combined into one ranking.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -61,12 +79,16 @@ namespace Weaviate
             global::System.Guid id,
             double? certainty,
             double? distance,
-            string? targetVector)
+            string? targetVector,
+            global::System.Collections.Generic.IList<string>? targetVectors,
+            global::Weaviate.SearchTargetCombination? targetCombination)
         {
             this.Id = id;
             this.Certainty = certainty;
             this.Distance = distance;
             this.TargetVector = targetVector;
+            this.TargetVectors = targetVectors;
+            this.TargetCombination = targetCombination;
         }
 
         /// <summary>

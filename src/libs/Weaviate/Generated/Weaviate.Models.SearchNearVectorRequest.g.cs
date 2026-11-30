@@ -5,7 +5,7 @@
 namespace Weaviate
 {
     /// <summary>
-    /// Request body for the near-vector search endpoint. The caller supplies the query vector and the closest objects are returned. No query is vectorized — collections without a vectorizer module are fully searchable. Extends the shared search fields (`SearchCommon`) with the near-vector-specific `vector`, `certainty`, `distance` and `targetVector`.
+    /// Request body for the near-vector search endpoint. The caller supplies the query vector and the closest objects are returned. No query is vectorized — collections without a vectorizer module are fully searchable. Extends the shared search fields (`SearchCommon`) with the near-vector-specific `vector`, `vectorPerTarget`, `certainty`, `distance`, `targetVector`, `targetVectors` and `targetCombination`.
     /// </summary>
     public readonly partial struct SearchNearVectorRequest : global::System.IEquatable<SearchNearVectorRequest>
     {
