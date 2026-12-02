@@ -395,7 +395,7 @@ namespace Weaviate
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // Not Found - Alias does not exist, or the caller has no permission to read it.
+                            // Not Found - Alias does not exist
                             if ((int)__response.StatusCode == 404)
                             {
                                 string? __content_404 = null;
