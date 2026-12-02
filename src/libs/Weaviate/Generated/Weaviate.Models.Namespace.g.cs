@@ -15,7 +15,7 @@ namespace Weaviate
         public string? Name { get; set; }
 
         /// <summary>
-        /// The cluster nodes where this namespace's shards are placed. The list is set at create time and can be updated later. An update applies to future placement decisions only, and existing live shards are not moved. A collection or tenant with replication factor N below the list length is placed on the first N entries that are storage nodes.
+        /// The cluster nodes where this namespace's shards are placed. The list is set at create time and can be updated later. An update applies to future placement decisions only, and existing live shards are not moved. A collection or tenant with replication factor N below the list length is placed on the first N entries that are storage nodes. A replication scale plan adds replicas only on the entries that are live storage nodes, in the same order.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("home_nodes")]
         public global::System.Collections.Generic.IList<string>? HomeNodes { get; set; }
@@ -46,7 +46,7 @@ namespace Weaviate
         /// The unique name of the namespace.
         /// </param>
         /// <param name="homeNodes">
-        /// The cluster nodes where this namespace's shards are placed. The list is set at create time and can be updated later. An update applies to future placement decisions only, and existing live shards are not moved. A collection or tenant with replication factor N below the list length is placed on the first N entries that are storage nodes.
+        /// The cluster nodes where this namespace's shards are placed. The list is set at create time and can be updated later. An update applies to future placement decisions only, and existing live shards are not moved. A collection or tenant with replication factor N below the list length is placed on the first N entries that are storage nodes. A replication scale plan adds replicas only on the entries that are live storage nodes, in the same order.
         /// </param>
         /// <param name="homeNode">
         /// Deprecated: use home_nodes. Holds the first entry of `home_nodes`.
