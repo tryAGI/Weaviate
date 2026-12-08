@@ -826,11 +826,11 @@ namespace Weaviate
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.IList<global::Weaviate.DistributedTaskUnit>? Type197 { get; set; }
+        public global::Weaviate.DistributedTaskUnitSummary? Type197 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::Weaviate.DistributedTaskUnit? Type198 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, int>? Type198 { get; set; }
         /// <summary>
         ///
         /// </summary>
@@ -1495,122 +1495,118 @@ namespace Weaviate
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.DistributedTaskUnit>? ListType35 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Weaviate.DistributedTask>>? ListType35 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Weaviate.DistributedTask>>? ListType36 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.DistributedTask>? ListType36 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.DistributedTask>? ListType37 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Statistics>? ListType37 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Statistics>? ListType38 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Deprecation>? ListType38 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Deprecation>? ListType39 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.BatchDeleteResponseResultsObject>? ListType39 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.BatchDeleteResponseResultsObject>? ListType40 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Object>? ListType40 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Object>? ListType41 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.WhereFilter>? ListType41 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.WhereFilter>? ListType42 { get; set; }
+        public global::System.Collections.Generic.List<long>? ListType42 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<long>? ListType43 { get; set; }
+        public global::System.Collections.Generic.List<double>? ListType43 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<double>? ListType44 { get; set; }
+        public global::System.Collections.Generic.List<bool>? ListType44 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<bool>? ListType45 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Alias>? ListType45 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Alias>? ListType46 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Namespace>? ListType46 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Namespace>? ListType47 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.AggregateGroup>? ListType47 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.AggregateGroup>? ListType48 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.SearchReferenceSelector>? ListType48 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.SearchReferenceSelector>? ListType49 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.SearchCommonReturnMetadataItem>? ListType49 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.SearchCommonReturnMetadataItem>? ListType50 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.SearchReferenceSelectorReturnMetadataItem>? ListType50 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.SearchReferenceSelectorReturnMetadataItem>? ListType51 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.SearchResultObject>? ListType51 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.SearchResultObject>? ListType52 { get; set; }
+        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Weaviate.SearchResultReference>>? ListType52 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.Dictionary<string, global::System.Collections.Generic.List<global::Weaviate.SearchResultReference>>? ListType53 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.SearchResultReference>? ListType53 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.SearchResultReference>? ListType54 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.BatchObjectsCreateRequestField>? ListType54 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.BatchObjectsCreateRequestField>? ListType55 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.BatchReference>? ListType55 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.BatchReference>? ListType56 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Tenant>? ListType56 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Tenant>? ListType57 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.Link>? ListType57 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.Link>? ListType58 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.ReplicationReplicateDetailsReplicaResponse>? ListType58 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.ReplicationReplicateDetailsReplicaResponse>? ListType59 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.DBUserInfo>? ListType59 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.DBUserInfo>? ListType60 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.GetUsersForRoleResponseItem>? ListType60 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.GetUsersForRoleResponseItem>? ListType61 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.GetGroupsForRoleResponseItem>? ListType61 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.GetGroupsForRoleResponseItem>? ListType62 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.ObjectsGetResponse>? ListType62 { get; set; }
         /// <summary>
         ///
         /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.ObjectsGetResponse>? ListType63 { get; set; }
-        /// <summary>
-        ///
-        /// </summary>
-        public global::System.Collections.Generic.List<global::Weaviate.BatchReferenceResponse>? ListType64 { get; set; }
+        public global::System.Collections.Generic.List<global::Weaviate.BatchReferenceResponse>? ListType63 { get; set; }
     }
 }

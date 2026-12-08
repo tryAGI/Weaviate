@@ -57,10 +57,10 @@ namespace Weaviate
         public object? Payload { get; set; }
 
         /// <summary>
-        /// Units of the task. Only present for tasks that use unit tracking.
+        /// The task's unit totals.
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("units")]
-        public global::System.Collections.Generic.IList<global::Weaviate.DistributedTaskUnit>? Units { get; set; }
+        [global::System.Text.Json.Serialization.JsonPropertyName("unitSummary")]
+        public global::Weaviate.DistributedTaskUnitSummary? UnitSummary { get; set; }
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -95,8 +95,8 @@ namespace Weaviate
         /// <param name="payload">
         /// The payload of the task.
         /// </param>
-        /// <param name="units">
-        /// Units of the task. Only present for tasks that use unit tracking.
+        /// <param name="unitSummary">
+        /// The task's unit totals.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
@@ -110,7 +110,7 @@ namespace Weaviate
             global::System.Collections.Generic.IList<string>? finishedNodes,
             string? error,
             object? payload,
-            global::System.Collections.Generic.IList<global::Weaviate.DistributedTaskUnit>? units)
+            global::Weaviate.DistributedTaskUnitSummary? unitSummary)
         {
             this.Id = id;
             this.Version = version;
@@ -120,7 +120,7 @@ namespace Weaviate
             this.FinishedNodes = finishedNodes;
             this.Error = error;
             this.Payload = payload;
-            this.Units = units;
+            this.UnitSummary = unitSummary;
         }
 
         /// <summary>
