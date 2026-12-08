@@ -15,7 +15,7 @@ namespace Weaviate
         public string? Id { get; set; }
 
         /// <summary>
-        /// The current state of the rebalance plan. A plan starts in `PLANNING`. A planning run ends it `NOT_NEEDED`, `PROPOSED`, `NO_ACCEPTABLE_PLAN` or `PLANNING_FAILED`, and a stop ends it `STOPPED`.
+        /// The current state of the rebalance plan. A plan starts in `PLANNING`. A planning run ends it `NOT_NEEDED`, `PROPOSED`, `NO_ACCEPTABLE_PLAN` or `PLANNING_FAILED`, and a stop ends it `STOPPED`. A `PROPOSED` plan is reported as `EXPIRED` once the time reaches `approveBeforeUnixMs`, when its approval window has passed. `EXPIRED` is never stored.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("state")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Weaviate.JsonConverters.ReplicationRebalancePlanStateJsonConverter))]
@@ -72,6 +72,43 @@ namespace Weaviate
         public global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanBaselineItem>? Baseline { get; set; }
 
         /// <summary>
+        /// The expected load of each listed node after every move of the plan, taken from the applied planning run.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("goal")]
+        public global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanGoalItem>? Goal { get; set; }
+
+        /// <summary>
+        /// The replica moves of the plan. The list is empty unless the plan is `PROPOSED` or `EXPIRED`.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("moves")]
+        public global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanMove>? Moves { get; set; }
+
+        /// <summary>
+        /// The number of moves in the plan.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("moveCount")]
+        public long? MoveCount { get; set; }
+
+        /// <summary>
+        /// The sum of the estimated bytes of every move in the plan.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("estimatedBytes")]
+        public long? EstimatedBytes { get; set; }
+
+        /// <summary>
+        /// The hash of the plan, set by the applied planning run.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("planHash")]
+        public string? PlanHash { get; set; }
+
+        /// <summary>
+        /// The UNIX timestamp in ms when the approval window of a `PROPOSED` plan ends, set by the applied planning run.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("approveBeforeUnixMs")]
+        [global::System.Text.Json.Serialization.JsonConverter(typeof(global::Weaviate.JsonConverters.UnixTimestampJsonConverter))]
+        public global::System.DateTimeOffset? ApproveBeforeUnixMs { get; set; }
+
+        /// <summary>
         /// The drafting status of each listed node, source nodes first, while the plan is `PLANNING`. The list is empty in every other state. It is also empty while the plan is `PLANNING` until the node serving the request holds the plan's drafting task.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("drafting")]
@@ -90,7 +127,7 @@ namespace Weaviate
         /// The unique identifier (ID) of the rebalance plan.
         /// </param>
         /// <param name="state">
-        /// The current state of the rebalance plan. A plan starts in `PLANNING`. A planning run ends it `NOT_NEEDED`, `PROPOSED`, `NO_ACCEPTABLE_PLAN` or `PLANNING_FAILED`, and a stop ends it `STOPPED`.
+        /// The current state of the rebalance plan. A plan starts in `PLANNING`. A planning run ends it `NOT_NEEDED`, `PROPOSED`, `NO_ACCEPTABLE_PLAN` or `PLANNING_FAILED`, and a stop ends it `STOPPED`. A `PROPOSED` plan is reported as `EXPIRED` once the time reaches `approveBeforeUnixMs`, when its approval window has passed. `EXPIRED` is never stored.
         /// </param>
         /// <param name="createdAtUnixMs">
         /// The UNIX timestamp in ms when the plan was created.
@@ -116,6 +153,24 @@ namespace Weaviate
         /// <param name="baseline">
         /// The measured load of each listed node before any move.
         /// </param>
+        /// <param name="goal">
+        /// The expected load of each listed node after every move of the plan, taken from the applied planning run.
+        /// </param>
+        /// <param name="moves">
+        /// The replica moves of the plan. The list is empty unless the plan is `PROPOSED` or `EXPIRED`.
+        /// </param>
+        /// <param name="moveCount">
+        /// The number of moves in the plan.
+        /// </param>
+        /// <param name="estimatedBytes">
+        /// The sum of the estimated bytes of every move in the plan.
+        /// </param>
+        /// <param name="planHash">
+        /// The hash of the plan, set by the applied planning run.
+        /// </param>
+        /// <param name="approveBeforeUnixMs">
+        /// The UNIX timestamp in ms when the approval window of a `PROPOSED` plan ends, set by the applied planning run.
+        /// </param>
         /// <param name="drafting">
         /// The drafting status of each listed node, source nodes first, while the plan is `PLANNING`. The list is empty in every other state. It is also empty while the plan is `PLANNING` until the node serving the request holds the plan's drafting task.
         /// </param>
@@ -133,6 +188,12 @@ namespace Weaviate
             global::System.Collections.Generic.IList<string>? collections,
             global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanNode>? nodes,
             global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanBaselineItem>? baseline,
+            global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanGoalItem>? goal,
+            global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanMove>? moves,
+            long? moveCount,
+            long? estimatedBytes,
+            string? planHash,
+            global::System.DateTimeOffset? approveBeforeUnixMs,
             global::System.Collections.Generic.IList<global::Weaviate.ReplicationRebalancePlanDraftingItem>? drafting)
         {
             this.Id = id;
@@ -145,6 +206,12 @@ namespace Weaviate
             this.Collections = collections;
             this.Nodes = nodes;
             this.Baseline = baseline;
+            this.Goal = goal;
+            this.Moves = moves;
+            this.MoveCount = moveCount;
+            this.EstimatedBytes = estimatedBytes;
+            this.PlanHash = planHash;
+            this.ApproveBeforeUnixMs = approveBeforeUnixMs;
             this.Drafting = drafting;
         }
 
