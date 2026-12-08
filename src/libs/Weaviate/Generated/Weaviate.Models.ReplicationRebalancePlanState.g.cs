@@ -4,7 +4,7 @@
 namespace Weaviate
 {
     /// <summary>
-    /// The current state of the rebalance plan. A plan starts in `PLANNING`. A planning run ends it `NOT_NEEDED`, `PROPOSED`, `NO_ACCEPTABLE_PLAN` or `PLANNING_FAILED`, and a stop ends it `STOPPED`.
+    /// The current state of the rebalance plan. A plan starts in `PLANNING`. A planning run ends it `NOT_NEEDED`, `PROPOSED`, `NO_ACCEPTABLE_PLAN` or `PLANNING_FAILED`, and a stop ends it `STOPPED`. A `PROPOSED` plan is reported as `EXPIRED` once the time reaches `approveBeforeUnixMs`, when its approval window has passed. `EXPIRED` is never stored.
     /// </summary>
     public enum ReplicationRebalancePlanState
     {
@@ -12,6 +12,10 @@ namespace Weaviate
         ///
         /// </summary>
         Completed,
+        /// <summary>
+        ///
+        /// </summary>
+        Expired,
         /// <summary>
         ///
         /// </summary>
@@ -63,6 +67,7 @@ namespace Weaviate
             return value switch
             {
                 ReplicationRebalancePlanState.Completed => "COMPLETED",
+                ReplicationRebalancePlanState.Expired => "EXPIRED",
                 ReplicationRebalancePlanState.Failed => "FAILED",
                 ReplicationRebalancePlanState.NotNeeded => "NOT_NEEDED",
                 ReplicationRebalancePlanState.NoAcceptablePlan => "NO_ACCEPTABLE_PLAN",
@@ -83,6 +88,7 @@ namespace Weaviate
             return value switch
             {
                 "COMPLETED" => ReplicationRebalancePlanState.Completed,
+                "EXPIRED" => ReplicationRebalancePlanState.Expired,
                 "FAILED" => ReplicationRebalancePlanState.Failed,
                 "NOT_NEEDED" => ReplicationRebalancePlanState.NotNeeded,
                 "NO_ACCEPTABLE_PLAN" => ReplicationRebalancePlanState.NoAcceptablePlan,
