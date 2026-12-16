@@ -432,7 +432,7 @@ namespace Weaviate
                                         h => h.Key,
                                         h => h.Value));
                             }
-                            // The request syntax is correct, but the server couldn't process it due to semantic issues. Please check the values in your request.
+                            // RBAC is disabled on this cluster, or the request contains invalid values.
                             if ((int)__response.StatusCode == 422)
                             {
                                 string? __content_422 = null;
