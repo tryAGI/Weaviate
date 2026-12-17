@@ -4,7 +4,7 @@
 namespace Weaviate
 {
     /// <summary>
-    /// How users should be restored<br/>
+    /// How users should be restored. `all` replaces the whole dynamic-user store with the backup's user snapshot and requires the `backups/users/*` permission; `noRestore` leaves existing users untouched.<br/>
     /// Default Value: noRestore
     /// </summary>
     public enum RestoreConfigUsersOptions

@@ -34,7 +34,7 @@ namespace Weaviate
         public int? CPUPercentage { get; set; }
 
         /// <summary>
-        /// How roles should be restored<br/>
+        /// How roles should be restored. `all` replaces the whole RBAC store with the backup's RBAC snapshot and requires the `backups/roles/*` permission; `noRestore` leaves existing roles untouched.<br/>
         /// Default Value: noRestore
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("rolesOptions")]
@@ -42,7 +42,7 @@ namespace Weaviate
         public global::Weaviate.RestoreConfigRolesOptions? RolesOptions { get; set; }
 
         /// <summary>
-        /// How users should be restored<br/>
+        /// How users should be restored. `all` replaces the whole dynamic-user store with the backup's user snapshot and requires the `backups/users/*` permission; `noRestore` leaves existing users untouched.<br/>
         /// Default Value: noRestore
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("usersOptions")]
@@ -72,11 +72,11 @@ namespace Weaviate
         /// Default Value: 50
         /// </param>
         /// <param name="rolesOptions">
-        /// How roles should be restored<br/>
+        /// How roles should be restored. `all` replaces the whole RBAC store with the backup's RBAC snapshot and requires the `backups/roles/*` permission; `noRestore` leaves existing roles untouched.<br/>
         /// Default Value: noRestore
         /// </param>
         /// <param name="usersOptions">
-        /// How users should be restored<br/>
+        /// How users should be restored. `all` replaces the whole dynamic-user store with the backup's user snapshot and requires the `backups/users/*` permission; `noRestore` leaves existing users untouched.<br/>
         /// Default Value: noRestore
         /// </param>
 #if NET7_0_OR_GREATER
