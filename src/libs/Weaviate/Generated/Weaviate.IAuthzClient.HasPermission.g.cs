@@ -40,7 +40,7 @@ namespace Weaviate
         /// </summary>
         /// <param name="id"></param>
         /// <param name="backups">
-        /// Resources applicable for backup actions.
+        /// Resources applicable for backup actions. At most one of `collection`, `user` and `role` may be set; with none set, the permission applies to all collections.
         /// </param>
         /// <param name="data">
         /// Resources applicable for data actions.

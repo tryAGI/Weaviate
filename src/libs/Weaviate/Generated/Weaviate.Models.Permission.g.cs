@@ -9,7 +9,7 @@ namespace Weaviate
     public sealed partial class Permission
     {
         /// <summary>
-        /// Resources applicable for backup actions.
+        /// Resources applicable for backup actions. At most one of `collection`, `user` and `role` may be set; with none set, the permission applies to all collections.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("backups")]
         public global::Weaviate.PermissionBackups? Backups { get; set; }
@@ -95,7 +95,7 @@ namespace Weaviate
         /// Allowed actions in weaviate.
         /// </param>
         /// <param name="backups">
-        /// Resources applicable for backup actions.
+        /// Resources applicable for backup actions. At most one of `collection`, `user` and `role` may be set; with none set, the permission applies to all collections.
         /// </param>
         /// <param name="data">
         /// Resources applicable for data actions.

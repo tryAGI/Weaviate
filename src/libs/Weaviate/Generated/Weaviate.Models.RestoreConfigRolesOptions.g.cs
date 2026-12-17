@@ -4,7 +4,7 @@
 namespace Weaviate
 {
     /// <summary>
-    /// How roles should be restored<br/>
+    /// How roles should be restored. `all` replaces the whole RBAC store with the backup's RBAC snapshot and requires the `backups/roles/*` permission; `noRestore` leaves existing roles untouched.<br/>
     /// Default Value: noRestore
     /// </summary>
     public enum RestoreConfigRolesOptions
